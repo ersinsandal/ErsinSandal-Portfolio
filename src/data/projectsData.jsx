@@ -98,42 +98,43 @@ export const projectsData = [
     )
   },
   {
-    id: "sliferjump",
-    title: "SliferJump 2.0",
-    logo: logoSliferJump,
+    id: "navisecret",
+    title: "NaviSecret",
+    logo: logoNaviSecret,
     blurLogo: false,
-    subtitle: "2D Dikey Platformer Oyun Motoru ve Yükselen Lav Simülasyonu",
-    category: "Oyun Motoru & Web Audio",
-    shortDesc: "Newton fiziği, dinamik lav mekaniği, prosedürel platform üretimi ve Web Audio API osilatör sentezine sahip 2D dikey platformer oyunu.",
+    subtitle: "Gizlilik Öncelikli Mekânsal Sosyal Ağ ve Sıfır-Bilgi İspatlı Geo-Kapsüller",
+    category: "Kriptografik Sosyal Ağ & ZKP",
+    shortDesc: "Fiziksel koordinatlara şifreli geo-kapsüller bağlayan, gerçek zamanlı yakınlık keşfi ve Groth16 ZK kanıtları sunan mekânsal sosyal ağ.",
     status: "Tamamlandı / Açık Kaynak",
     audience: null,
     owner: "SliferSoft",
     content: (
       <>
         <div className="detail-meta-grid">
-          <div className="meta-item"><span className="meta-label">Proje Türü:</span> 2D Oyun Motoru & Web Audio Sentezleyici</div>
-          <div className="meta-item"><span className="meta-label">Platform:</span> Web (PWA) • Mobil (Capacitor Android & iOS)</div>
-          <div className="meta-item"><span className="meta-label">Durum:</span> Tamamlandı / MIT Lisansı</div>
-          <div className="meta-item"><span className="meta-label">Rolüm:</span> Oyun Motoru Mimarı & Geliştirici</div>
-          <div className="meta-item"><span className="meta-label">Alan:</span> Oyun Fiziği • Prosedürel Üretim • Web Audio API • Canvas Render</div>
-          <div className="meta-item"><span className="meta-label">Kaynak Kodu:</span> <a href="https://github.com/ersinsandal/SliferJump" target="_blank" rel="noreferrer">github.com/ersinsandal/SliferJump</a></div>
-          <div className="meta-item" style={{ gridColumn: '1 / -1' }}><span className="meta-label">Teknoloji Yığını:</span> Vanilla JavaScript • HTML5 Canvas • p5.js • Web Audio API • Capacitor • PWA Service Worker</div>
+          <div className="meta-item"><span className="meta-label">Proje Türü:</span> Kriptografik Mekânsal Sosyal Ağ & ZKP</div>
+          <div className="meta-item"><span className="meta-label">Mimari:</span> İstemci Taraflı Şifreleme • Dağıtık Docker Yığını</div>
+          <div className="meta-item"><span className="meta-label">Durum:</span> Açık Kaynak / MIT Lisansı</div>
+          <div className="meta-item"><span className="meta-label">Rolüm:</span> Sistem Mimarı & Tam Yığın Geliştirici</div>
+          <div className="meta-item"><span className="meta-label">Alan:</span> Web3 • Sıfır-Bilgi Kanıtları (ZKP) • Coğrafi Şifreleme • Gerçek Zamanlı Sistemler</div>
+          <div className="meta-item"><span className="meta-label">Kaynak Kodu:</span> <a href="https://github.com/ersinsandal/NaviSecret" target="_blank" rel="noreferrer">github.com/ersinsandal/NaviSecret</a></div>
+          <div className="meta-item" style={{ gridColumn: '1 / -1' }}><span className="meta-label">Teknoloji Yığını:</span> React 19 • TypeScript • Fastify (Node.js 22 LTS) • PostgreSQL 16 • Redis 7 • Circom (Groth16 ZKP) • AES-256-GCM • Docker • WebSockets</div>
         </div>
 
-        <h2>SliferJump 2.0 Nedir?</h2>
-        <p>SliferJump 2.0, ağır oyun motorlarına (Unity, Unreal vb.) ihtiyaç duymadan, saf Vanilla JavaScript ve HTML5 Canvas üzerinde yüksek performansla çalışacak şekilde sıfırdan mimarilendirilmiş 2D dikey platformer oyunudur.</p>
-        <p>Modüler bileşen tabanlı tasarımı; fizik hesaplamaları, girdi yönetimi, varlık güncellemeleri, tuval çizimi ve ses sentezini birbirinden bağımsız katmanlarda yürütür.</p>
+        <h2>NaviSecret Vizyonu: "Every Place Holds a Secret"</h2>
+        <p>Aşırı bağlantılı modern dünyada kişisel mahremiyet, merkezi şirketlerin veri madenciliği ve reklam takipleri uğruna feda edilmiştir. Ticari konum uygulamaları, insan hareketliliğini bir gelir metriğine dönüştürerek ham GPS koordinatlarını merkezi sunuculara kesintisiz iletir.</p>
+        <p><strong>NaviSecret, fiziksel alanın egemenliğini ve gizemini yeniden inşa eder:</strong></p>
+        <p>Sıradan bir sokak bankının veya tarihi bir meydanın yanında yürüdüğünüzü düşünün; tam o koordinatta görünmez, şifrelenmiş dijital bir kapsül duruyor. Binlerce kilometre uzaktaki bir koltuktan veya merkezi sunucudan açılamaz. <strong>Kapsülün sırrını çözmek için fiziksel olarak orada durmanız gerekir.</strong></p>
 
-        <h2>Fizik ve Matematiksel Model</h2>
+        <h2>Temel Yetenekler</h2>
         <ul>
-          <li><strong>Newton Tipi Kinematik ve Yerçekimi Entegrasyonu:</strong> Karakter yatay eksende sabit hız ve yumuşak ekran sarma (screen wrapping) ile hareket ederken, dikey eksen Δvy = g · Δt denklemiyle yerçekimini entegre eder.</li>
-          <li><strong>Dinamik Bakış Alanı Kaydırma (Viewport Scrolling):</strong> Yüzen nokta hassasiyet kaybı yaşamadan sonsuz dikey tırmanışı sürdürmek için kamera eşik değerini aştığında tüm sahne varlıkları aşağı ötelenir.</li>
-          <li><strong>Akıllı Anti-Camping Dinamik Lav Sistemi:</strong> Oyuncunun altına yerleştirilen dinamik lav, oyuncunun tek bir platformda 3'ten fazla kez zıplaması durumunda hızlanarak platformu eritir ve pasif beklemeyi cezalandırır.</li>
-          <li><strong>Orichalcos Kara Delik Tekilliği:</strong> r(t) = r₀ · e⁻ᵏᵗ spiral çekim fonksiyonu ile oyuncuyu içine çeken yerçekimsel karadelik tehlikesi.</li>
+          <li><strong>Mekânsal Geo-Kapsüller (NaviDrop):</strong> Koordinatlara 20 metrelik coğrafi sınır (geofence) ile kilitlenen şifreli notlar, ses kayıtları ve fotoğraflar bırakma. İçerikler istemci tarafında <code>AES-256-GCM</code> ile şifrelenir; şifre çözme anahtarı PBKDF2 ve coğrafi yakınlık doğrulamasıyla türetilir. Sunucu şifresiz içeriği asla göremez.</li>
+          <li><strong>Spontane Yakınlık Karşılaşmaları (NaviBump):</strong> Arkadaşlarınız fiziksel dünyada yakınınızdan geçtiğinde güvenli eşler arası el sıkışma (peer handshake) protokolü.</li>
+          <li><strong>Sıfır-Bilgi Konum Kanıtları (NaviZKP):</strong> Sunucuya veya kamuya açık defterlere gerçek koordinatlarınızı (enlem, boylam) ifşa etmeden, bir etkinlik veya dönüm noktasında bulunduğunuzu Groth16 zk-SNARK devreleri ile matematiksel olarak ispatlama.</li>
+          <li><strong>Özerk & Hafif Altyapı:</strong> Üçüncü taraf BaaS bulutlarına sıfır bağımlılık. Kendi donanımınızda ~100 MB RAM tüketen bağımsız 4 konteynerli Docker mimarisi (Fastify, PostgreSQL, Redis, Web).</li>
         </ul>
 
-        <h2>Hibrit Web Audio Sentez Mimarisi</h2>
-        <p>Oyundaki sesler yalnızca hazır ses dosyalarından ibaret değildir. <code>SoundManager</code> mimarisi, gerçek zamanlı Web Audio API osilatörleri, kazanç zarfları (gain envelopes) ve gürültü düğümleri (noise nodes) kullanarak kristal kalkan kırılmaları, lav kabarcıkları ve meteor uğultularını sıfır gecikmeyle prosedürel olarak sentezler.</p>
+        <h2>Güvenlik ve Gizlilik Mimarisi</h2>
+        <p>Hiçbir izleme pikseli veya ticari reklam SDK'sı barındırmaz. Kapsül verileri tarayıcıdan çıkmadan önce istemci tarafında izole edilir; veritabanı yöneticileri dahi şifresiz içerikleri okuyamaz. Gerçek zamanlı konum güncellemeleri WebSocket üzerinden şifreli aktarılır.</p>
       </>
     )
   },
@@ -233,47 +234,6 @@ export const projectsData = [
     )
   },
   {
-    id: "navisecret",
-    title: "NaviSecret",
-    logo: logoNaviSecret,
-    blurLogo: false,
-    subtitle: "Gizlilik Öncelikli Mekânsal Sosyal Ağ ve Sıfır-Bilgi İspatlı Geo-Kapsüller",
-    category: "Kriptografik Sosyal Ağ & ZKP",
-    shortDesc: "Fiziksel koordinatlara şifreli geo-kapsüller bağlayan, gerçek zamanlı yakınlık keşfi ve Groth16 ZK kanıtları sunan mekânsal sosyal ağ.",
-    status: "Tamamlandı / Açık Kaynak",
-    audience: null,
-    owner: "SliferSoft",
-    content: (
-      <>
-        <div className="detail-meta-grid">
-          <div className="meta-item"><span className="meta-label">Proje Türü:</span> Kriptografik Mekânsal Sosyal Ağ & ZKP</div>
-          <div className="meta-item"><span className="meta-label">Mimari:</span> İstemci Taraflı Şifreleme • Dağıtık Docker Yığını</div>
-          <div className="meta-item"><span className="meta-label">Durum:</span> Açık Kaynak / MIT Lisansı</div>
-          <div className="meta-item"><span className="meta-label">Rolüm:</span> Sistem Mimarı & Tam Yığın Geliştirici</div>
-          <div className="meta-item"><span className="meta-label">Alan:</span> Web3 • Sıfır-Bilgi Kanıtları (ZKP) • Coğrafi Şifreleme • Gerçek Zamanlı Sistemler</div>
-          <div className="meta-item"><span className="meta-label">Kaynak Kodu:</span> <a href="https://github.com/ersinsandal/NaviSecret" target="_blank" rel="noreferrer">github.com/ersinsandal/NaviSecret</a></div>
-          <div className="meta-item" style={{ gridColumn: '1 / -1' }}><span className="meta-label">Teknoloji Yığını:</span> React 19 • TypeScript • Fastify (Node.js 22 LTS) • PostgreSQL 16 • Redis 7 • Circom (Groth16 ZKP) • AES-256-GCM • Docker • WebSockets</div>
-        </div>
-
-        <h2>NaviSecret Vizyonu: "Every Place Holds a Secret"</h2>
-        <p>Aşırı bağlantılı modern dünyada kişisel mahremiyet, merkezi şirketlerin veri madenciliği ve reklam takipleri uğruna feda edilmiştir. Ticari konum uygulamaları, insan hareketliliğini bir gelir metriğine dönüştürerek ham GPS koordinatlarını merkezi sunuculara kesintisiz iletir.</p>
-        <p><strong>NaviSecret, fiziksel alanın egemenliğini ve gizemini yeniden inşa eder:</strong></p>
-        <p>Sıradan bir sokak bankının veya tarihi bir meydanın yanında yürüdüğünüzü düşünün; tam o koordinatta görünmez, şifrelenmiş dijital bir kapsül duruyor. Binlerce kilometre uzaktaki bir koltuktan veya merkezi sunucudan açılamaz. <strong>Kapsülün sırrını çözmek için fiziksel olarak orada durmanız gerekir.</strong></p>
-
-        <h2>Temel Yetenekler</h2>
-        <ul>
-          <li><strong>Mekânsal Geo-Kapsüller (NaviDrop):</strong> Koordinatlara 20 metrelik coğrafi sınır (geofence) ile kilitlenen şifreli notlar, ses kayıtları ve fotoğraflar bırakma. İçerikler istemci tarafında <code>AES-256-GCM</code> ile şifrelenir; şifre çözme anahtarı PBKDF2 ve coğrafi yakınlık doğrulamasıyla türetilir. Sunucu şifresiz içeriği asla göremez.</li>
-          <li><strong>Spontane Yakınlık Karşılaşmaları (NaviBump):</strong> Arkadaşlarınız fiziksel dünyada yakınınızdan geçtiğinde güvenli eşler arası el sıkışma (peer handshake) protokolü.</li>
-          <li><strong>Sıfır-Bilgi Konum Kanıtları (NaviZKP):</strong> Sunucuya veya kamuya açık defterlere gerçek koordinatlarınızı (enlem, boylam) ifşa etmeden, bir etkinlik veya dönüm noktasında bulunduğunuzu Groth16 zk-SNARK devreleri ile matematiksel olarak ispatlama.</li>
-          <li><strong>Özerk & Hafif Altyapı:</strong> Üçüncü taraf BaaS bulutlarına sıfır bağımlılık. Kendi donanımınızda ~100 MB RAM tüketen bağımsız 4 konteynerli Docker mimarisi (Fastify, PostgreSQL, Redis, Web).</li>
-        </ul>
-
-        <h2>Güvenlik ve Gizlilik Mimarisi</h2>
-        <p>Hiçbir izleme pikseli veya ticari reklam SDK'sı barındırmaz. Kapsül verileri tarayıcıdan çıkmadan önce istemci tarafında izole edilir; veritabanı yöneticileri dahi şifresiz içerikleri okuyamaz. Gerçek zamanlı konum güncellemeleri WebSocket üzerinden şifreli aktarılır.</p>
-      </>
-    )
-  },
-  {
     id: "storysepeti",
     title: "StorySepeti",
     logo: logoStorySepeti,
@@ -312,6 +272,46 @@ export const projectsData = [
 
         <h2>Kurumsal Güvenlik ve Gizlilik</h2>
         <p>Kullanıcı oturum çerezleri (sessionid) asla düz metin olarak saklanmaz. Yalnızca Windows'un donanım destekli <code>DPAPI</code> (Data Protection API) şifreleme kasasında <code>AES-256-GCM</code> ile korunur. Sıfır telemetri ve sıfır harici sunucu bağımlılığıyla tüm veri akışı doğrudan kullanıcının bilgisayarı ile resmî sunucular arasında gerçekleşir.</p>
+      </>
+    )
+  },
+  {
+    id: "sliferjump",
+    title: "SliferJump 2.0",
+    logo: logoSliferJump,
+    blurLogo: false,
+    subtitle: "2D Dikey Platformer Oyun Motoru ve Yükselen Lav Simülasyonu",
+    category: "Oyun Motoru & Web Audio",
+    shortDesc: "Newton fiziği, dinamik lav mekaniği, prosedürel platform üretimi ve Web Audio API osilatör sentezine sahip 2D dikey platformer oyunu.",
+    status: "Tamamlandı / Açık Kaynak",
+    audience: null,
+    owner: "SliferSoft",
+    content: (
+      <>
+        <div className="detail-meta-grid">
+          <div className="meta-item"><span className="meta-label">Proje Türü:</span> 2D Oyun Motoru & Web Audio Sentezleyici</div>
+          <div className="meta-item"><span className="meta-label">Platform:</span> Web (PWA) • Mobil (Capacitor Android & iOS)</div>
+          <div className="meta-item"><span className="meta-label">Durum:</span> Tamamlandı / MIT Lisansı</div>
+          <div className="meta-item"><span className="meta-label">Rolüm:</span> Oyun Motoru Mimarı & Geliştirici</div>
+          <div className="meta-item"><span className="meta-label">Alan:</span> Oyun Fiziği • Prosedürel Üretim • Web Audio API • Canvas Render</div>
+          <div className="meta-item"><span className="meta-label">Kaynak Kodu:</span> <a href="https://github.com/ersinsandal/SliferJump" target="_blank" rel="noreferrer">github.com/ersinsandal/SliferJump</a></div>
+          <div className="meta-item" style={{ gridColumn: '1 / -1' }}><span className="meta-label">Teknoloji Yığını:</span> Vanilla JavaScript • HTML5 Canvas • p5.js • Web Audio API • Capacitor • PWA Service Worker</div>
+        </div>
+
+        <h2>SliferJump 2.0 Nedir?</h2>
+        <p>SliferJump 2.0, ağır oyun motorlarına (Unity, Unreal vb.) ihtiyaç duymadan, saf Vanilla JavaScript ve HTML5 Canvas üzerinde yüksek performansla çalışacak şekilde sıfırdan mimarilendirilmiş 2D dikey platformer oyunudur.</p>
+        <p>Modüler bileşen tabanlı tasarımı; fizik hesaplamaları, girdi yönetimi, varlık güncellemeleri, tuval çizimi ve ses sentezini birbirinden bağımsız katmanlarda yürütür.</p>
+
+        <h2>Fizik ve Matematiksel Model</h2>
+        <ul>
+          <li><strong>Newton Tipi Kinematik ve Yerçekimi Entegrasyonu:</strong> Karakter yatay eksende sabit hız ve yumuşak ekran sarma (screen wrapping) ile hareket ederken, dikey eksen Δvy = g · Δt denklemiyle yerçekimini entegre eder.</li>
+          <li><strong>Dinamik Bakış Alanı Kaydırma (Viewport Scrolling):</strong> Yüzen nokta hassasiyet kaybı yaşamadan sonsuz dikey tırmanışı sürdürmek için kamera eşik değerini aştığında tüm sahne varlıkları aşağı ötelenir.</li>
+          <li><strong>Akıllı Anti-Camping Dinamik Lav Sistemi:</strong> Oyuncunun altına yerleştirilen dinamik lav, oyuncunun tek bir platformda 3'ten fazla kez zıplaması durumunda hızlanarak platformu eritir ve pasif beklemeyi cezalandırır.</li>
+          <li><strong>Orichalcos Kara Delik Tekilliği:</strong> r(t) = r₀ · e⁻ᵏᵗ spiral çekim fonksiyonu ile oyuncuyu içine çeken yerçekimsel karadelik tehlikesi.</li>
+        </ul>
+
+        <h2>Hibrit Web Audio Sentez Mimarisi</h2>
+        <p>Oyundaki sesler yalnızca hazır ses dosyalarından ibaret değildir. <code>SoundManager</code> mimarisi, gerçek zamanlı Web Audio API osilatörleri, kazanç zarfları (gain envelopes) ve gürültü düğümleri (noise nodes) kullanarak kristal kalkan kırılmaları, lav kabarcıkları ve meteor uğultularını sıfır gecikmeyle prosedürel olarak sentezler.</p>
       </>
     )
   },
