@@ -10,6 +10,7 @@ import logoSliferJump from '../assets/sliferjump.png';
 import logoLuckyLick from '../assets/luckylick.png';
 import logoB2X from '../assets/b2x.jpeg';
 import logoIlanZeka from '../assets/ilanzeka.jpg';
+import logoCepheland from '../assets/cepheland.png';
 
 export const projectsData = [
   {
@@ -133,6 +134,55 @@ export const projectsData = [
 
         <h2>Hibrit Web Audio Sentez Mimarisi</h2>
         <p>Oyundaki sesler yalnızca hazır ses dosyalarından ibaret değildir. <code>SoundManager</code> mimarisi, gerçek zamanlı Web Audio API osilatörleri, kazanç zarfları (gain envelopes) ve gürültü düğümleri (noise nodes) kullanarak kristal kalkan kırılmaları, lav kabarcıkları ve meteor uğultularını sıfır gecikmeyle prosedürel olarak sentezler.</p>
+      </>
+    )
+  },
+  {
+    id: "cepheland",
+    title: "Cepheland",
+    logo: logoCepheland,
+    blurLogo: false,
+    subtitle: "Gerçek Sokaklar Üzerinde Konum Temelli Strateji ve Bölge Kontrol Oyunu",
+    category: "Konum Temelli Oyun & Coğrafi Sistemler",
+    shortDesc: "Gerçek şehir haritalarında takımların cephe kontrolü için yarıştığı; sokak tabanlı alan üretimi, sezon sistemi ve mobil web arayüzü sunan strateji oyunu.",
+    status: "Geliştirme / Demo",
+    audience: null,
+    owner: null,
+    content: (
+      <>
+        <div className="detail-meta-grid">
+          <div className="meta-item"><span className="meta-label">Proje Türü:</span> Konum Temelli Strateji & Bölge Kontrol Oyunu</div>
+          <div className="meta-item"><span className="meta-label">Platform:</span> Mobil Web • Yönetim Paneli • REST API</div>
+          <div className="meta-item"><span className="meta-label">Durum:</span> Geliştirme / Yerel Demo</div>
+          <div className="meta-item"><span className="meta-label">Rolüm:</span> Proje Geliştiricisi</div>
+          <div className="meta-item"><span className="meta-label">Alan:</span> Oyun Kuralları • Coğrafi Algoritmalar • Harita Görselleştirme • Takım Rekabeti</div>
+          <div className="meta-item"><span className="meta-label">Kaynak Kodu:</span> <a href="https://github.com/ersinsandal/Cepheland" target="_blank" rel="noreferrer">github.com/ersinsandal/Cepheland</a></div>
+          <div className="meta-item" style={{ gridColumn: '1 / -1' }}><span className="meta-label">Teknoloji Yığını:</span> TypeScript • React • Vite • Node.js • Express • Leaflet • Turf • GeoJSON • Zod • pnpm Workspaces • Turborepo</div>
+        </div>
+
+        <h2>Cepheland Nedir?</h2>
+        <p>Cepheland, gerçek şehir haritalarındaki sanal bölgelerin kontrolü için takımların yarıştığı konum temelli bir strateji oyunudur. Oyuncular bir lige ve sezonun takımlarından birine katılır; sokakların çevrelediği cepheleri keşfeder, savaşlara katkı verir ve takımının haritadaki kontrolünü takip eder.</p>
+        <blockquote>Tarafını seç. Cepheni kazan.</blockquote>
+        <p>Başlangıç senaryosu Alanya’nın Mahmutlar mahallesinde kuruludur. Serbest metinle mahalle, şehir veya adres araması, oyuncuların farklı konumları keşfetmesini sağlar.</p>
+
+        <h2>Oyun Modeli ve Takım Rekabeti</h2>
+        <ul>
+          <li><strong>Lig, Sezon ve Takım Yapısı:</strong> Takım üyeliği, cephe sahipliği, katkılar ve sıralamalar sezon kapsamında tutulur. Oyuncunun katıldığı sezon içinde takım değiştirmesi engellenir.</li>
+          <li><strong>Cephe Kontrolü ve Savaşlar:</strong> Sonuçlar onaylanan tekil oyuncu katkıları, asgari katılım eşiği ve eşitlik kuralları üzerinden hesaplanır. Eşitlikte savunan takım korunur; tarafsız cephede birincilik eşitse alan tarafsız kalır.</li>
+          <li><strong>Katılım ve Denge Kuralları:</strong> Günlük farklı cephe kotası, mükerrer katkı denetimi, koruma süresi ve saldırı bekleme süresi ortak oyun kuralları paketinde yönetilir.</li>
+          <li><strong>Oyuncu Deneyimi:</strong> Mobil arayüz; sokak ve uydu haritalarını, lig seçimini, takım göstergesini, savaş skorlarını ve sezona ait kişisel aktivite kayıtlarını bir araya getirir.</li>
+        </ul>
+
+        <h2>Gerçek Sokaklardan Sanal Cephe Üretimi</h2>
+        <p>Coğrafi işlem katmanı, OpenStreetMap yol geometrilerini kavşaklarda böler ve kapalı sokak adalarını çokgenlere dönüştürür. Yol koridorları ve su alanları oynanabilir araziden çıkarılır; kapalı ada dışında kalan kara, sabit tohumlu <strong>Voronoi bölünmesi</strong> ile deterministik oyun alanlarına ayrılır.</p>
+        <p>Aynı veri sürümü ve konum aynı cephe kimliklerini üretir. Cephe adları gerçek yer ve sokak verilerinden türetilir; adların zenginleşmesi geometriden ve sahiplik bilgisinden bağımsız yürütülür. Üretilen alanlar oyun geometrileridir, kadastro parselleri değildir.</p>
+
+        <h2>Kademeli Harita Yükleme ve Monorepo Mimarisi</h2>
+        <p>Harita sorguları hazır cepheleri hemen gösterirken eksik karoların yol verisi ve geometrisi arka planda hazırlanır. Aynı karo için tekrarlanan işler birleştirilir; önbellek ve sınırlı eşzamanlılık kullanılır. İstemci, eski görünüm alanına ait yanıtları uygulamaz ve tamamlanamayan sorgular için yeniden deneme olanağı sunar.</p>
+        <p>pnpm Workspaces ve Turborepo tabanlı TypeScript monoreposu; oyuncu uygulamasını, yönetim panelini, sunum arayüzünü ve Express REST API’yi birlikte barındırır. Veri sözleşmeleri, oyun kuralları, coğrafi hesaplamalar ve tasarım değerleri ortak paketlere ayrılmıştır.</p>
+
+        <h2>Geliştirme Durumu</h2>
+        <p>Mevcut sürüm yerel geliştirme ve ürün demonstrasyonu aşamasındadır. Oyuncu ve savaş verileri bellek içinde tutulur; kimlik doğrulama, konum gönderimi ve cihaz bütünlüğü akışları demo davranışları içerir. Kalıcı oyun verisi, üretim doğrulama entegrasyonları ve zamanlanmış işlerin tamamlanması sonraki geliştirme alanlarıdır.</p>
       </>
     )
   },
