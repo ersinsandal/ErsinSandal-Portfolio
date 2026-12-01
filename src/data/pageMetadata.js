@@ -1,6 +1,8 @@
 import { projectsData } from './projectsData';
+import portrait from '../assets/esportre.jpg';
 
 export const siteUrl = 'https://ersinsandal.com';
+export const socialImage = `${siteUrl}${portrait}`;
 const pages = {
   '/': ['Ersin Sandal | Mühendislik ve Teknoloji Ekosistemi', 'Bilgisayar mühendisi Ersin Sandal’ın Envision Station ekosistemi, projeleri, kariyer yolculuğu ve medyada yer aldığı haberler.'],
   '/hakkimda': ['Hakkımda | Ersin Sandal', 'Bilgisayar mühendisi Ersin Sandal’ın yaşamı, vizyonu ve Envision Station teknoloji, medya ve topluluk ekosistemi.'],
@@ -20,5 +22,41 @@ export function getPageMetadata(pathname) {
   const [title, description] = project
     ? [`${project.title} | Ersin Sandal`, project.shortDesc]
     : pages[path] || ['Sayfa Bulunamadı | Ersin Sandal', 'Aradığınız sayfa bulunamadı.'];
-  return { title, description, canonical: `${siteUrl}${path === '/' ? '/' : path}`, robots: project || pages[path] ? 'index, follow' : 'noindex, follow' };
+  return { title, description, canonical: `${siteUrl}${path === '/' ? '/' : path}`, robots: project || pages[path] ? 'index, follow, max-image-preview:large' : 'noindex, follow' };
+}
+
+export function getSocialMetadata(pathname) {
+  const { title, description, canonical } = getPageMetadata(pathname);
+  return {
+    'og:site_name': 'Ersin Sandal', 'og:locale': 'tr_TR', 'og:type': 'website',
+    'og:title': title, 'og:description': description, 'og:url': canonical,
+    'og:image': socialImage, 'og:image:alt': 'Ersin Sandal',
+    'twitter:card': 'summary_large_image', 'twitter:title': title,
+    'twitter:description': description, 'twitter:image': socialImage, 'twitter:image:alt': 'Ersin Sandal',
+  };
+}
+
+export function getStructuredData(pathname) {
+  const { title, description, canonical } = getPageMetadata(pathname);
+  const personId = `${siteUrl}/#person`;
+  const websiteId = `${siteUrl}/#website`;
+  const profile = canonical === `${siteUrl}/` || canonical === `${siteUrl}/hakkimda`;
+  const graph = [
+    { '@type': 'Person', '@id': personId, name: 'Ersin Sandal', url: `${siteUrl}/`, image: socialImage,
+      jobTitle: 'Bilgisayar Mühendisi', description: 'Bilgisayar mühendisi, teknoloji girişimcisi ve medya yöneticisi.',
+      sameAs: ['https://linkedin.com/in/ersinsandal', 'https://github.com/ersinsandal', 'https://instagram.com/ersinsandal'] },
+    { '@type': 'WebSite', '@id': websiteId, url: `${siteUrl}/`, name: 'Ersin Sandal', alternateName: 'ersinsandal.com',
+      inLanguage: 'tr-TR', publisher: { '@id': personId } },
+    { '@type': profile ? 'ProfilePage' : 'WebPage', '@id': `${canonical}#webpage`, url: canonical,
+      name: title, description, inLanguage: 'tr-TR', isPartOf: { '@id': websiteId },
+      ...(profile ? { mainEntity: { '@id': personId } } : { author: { '@id': personId } }) },
+  ];
+  if (canonical !== `${siteUrl}/`) {
+    const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: `${siteUrl}/` }];
+    if (canonical.includes('/projeler/')) crumbs.push({ '@type': 'ListItem', position: 2, name: 'Projeler', item: `${siteUrl}/projeler` });
+    crumbs.push({ '@type': 'ListItem', position: crumbs.length + 1, name: title.replace(' | Ersin Sandal', ''), item: canonical });
+    graph.push({ '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`, itemListElement: crumbs });
+    graph[2].breadcrumb = { '@id': `${canonical}#breadcrumb` };
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
 }

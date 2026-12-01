@@ -13,6 +13,13 @@ for (const route of [...prerenderPaths, '/projeler/lucklick']) {
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${route}: one primary heading`);
   assert(html.includes('<main') && html.includes('<p'), `${route}: full body HTML`);
   const meta = getPageMetadata(route);
+  const schema = JSON.parse(html.match(/<script id="site-structured-data" type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.equal(schema['@graph'].find(item => item['@type'] === 'Person').name, 'Ersin Sandal');
+  assert.equal(schema['@graph'].find(item => item['@type'] === 'WebSite').url, 'https://ersinsandal.com/');
+  assert.equal(schema['@graph'].find(item => ['WebPage', 'ProfilePage'].includes(item['@type'])).url, meta.canonical);
+  assert(html.includes(`property="og:url" content="${meta.canonical}"`));
+  const imageUrl = html.match(/property="og:image" content="([^"]+)"/)[1];
+  await access(`dist${new URL(imageUrl).pathname}`);
   assert.equal(decode(html.match(/<title>(.*?)<\/title>/s)[1]), meta.title, `${route}: title`);
   assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), meta.description, `${route}: description`);
   assert(html.includes(`href="${meta.canonical}"`), `${route}: canonical`);

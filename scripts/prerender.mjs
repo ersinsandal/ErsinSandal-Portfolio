@@ -8,7 +8,7 @@ await build({
   publicDir: false,
   build: { ssr: 'src/entry-server.jsx', outDir: 'dist-ssr', emptyOutDir: true },
 });
-const { render, prerenderPaths, getPageMetadata, siteUrl } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')));
+const { render, prerenderPaths, getPageMetadata, getSocialMetadata, getStructuredData, siteUrl } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')));
 const template = await readFile('dist/index.html', 'utf8');
 // Unknown URLs retain the existing client-side fallback without hydrating
 // unrelated homepage markup. They are not indexable pages.
@@ -17,6 +17,8 @@ const escape = value => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': 
 
 for (const route of [...prerenderPaths, '/projeler/lucklick']) {
   const meta = getPageMetadata(route);
+  const social = Object.entries(getSocialMetadata(route)).map(([key, value]) => `<meta ${key.startsWith('og:') ? 'property' : 'name'}="${key}" content="${escape(value)}" />`).join('\n');
+  const schema = JSON.stringify(getStructuredData(route)).replace(/</g, '\\u003c');
   const body = render(route);
   if (!body.includes('<main') || !body.includes('<h1')) throw new Error(`Missing page content: ${route}`);
   const html = template
@@ -24,9 +26,10 @@ for (const route of [...prerenderPaths, '/projeler/lucklick']) {
     .replace(/<meta name="description"[^>]*\/>/, `<meta name="description" content="${escape(meta.description)}" />`)
     .replace('</head>', `    <link rel="canonical" href="${escape(meta.canonical)}" />\n    <meta name="robots" content="${meta.robots}" />\n  </head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+  const seoHtml = html.replace('</head>', () => `${social}\n<script id="site-structured-data" type="application/ld+json">${schema}</script>\n</head>`);
   const file = route === '/' ? 'dist/index.html' : `dist${route}.html`;
   await mkdir(dirname(file), { recursive: true });
-  await writeFile(file, html);
+  await writeFile(file, seoHtml);
 }
 
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${prerenderPaths.map(path => `  <url><loc>${siteUrl}${path}</loc></url>`).join('\n')}\n</urlset>\n`);
