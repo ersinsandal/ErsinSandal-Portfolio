@@ -630,6 +630,14 @@
   font-weight: 500;
 }
 
+.timeline-sub-institution {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin-top: 0.15rem;
+  font-weight: 400;
+}
+
 .timeline-meta {
   text-align: right;
 }

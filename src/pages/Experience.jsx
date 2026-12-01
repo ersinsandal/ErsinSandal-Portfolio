@@ -36,6 +36,14 @@ const Experience = () => {
 
   const career = [
     {
+      title: "Bilgi İşlem Müdürü",
+      institution: "Tatilbudur TB Hotels",
+      subInstitution: "Alantur Resort Hotel",
+      date: "Aralık 2026 – Günümüz",
+      desc: "Tatilbudur TB Hotels bünyesindeki Alantur Resort Hotel’de Bilgi İşlem Müdürü olarak görev yapıyorum. Otelin tüm bilgi teknolojileri altyapısı, ağ ve sistem güvenliği, otelcilik yazılımları ve teknik operasyonlarının uçtan uca yönetiminden sorumluyum.",
+      link: "https://www.tatilbudur.com"
+    },
+    {
       title: "Kurucu & CEO",
       institution: "SliferSoft",
       date: "Nisan 2025 – Günümüz",
@@ -74,9 +82,9 @@ const Experience = () => {
   ];
 
   const leadership = [
-    { title: "Genel Direktör", institution: "Akdeniz Gençlik Derneği", date: "Ocak 2025 – Günümüz", desc: "Gençlik çalışmalarına odaklanan organizasyon içerisinde yönetim, proje koordinasyonu ve organizasyon süreçlerinde görev alıyorum." },
-    { title: "Proje Yasal Temsilcisi & İletişim Koordinatörü", institution: "ALBUS: Alanya Gençlik Rotası", date: "Kasım 2024 – Eylül 2025", desc: "Gençlik odaklı organizasyonun kurumsal yapılanması, iletişimi ve proje süreçleri içerisinde aktif sorumluluk aldım." },
-    { title: "İlçe Yönetim Kurulu Üyesi", institution: "Cumhuriyet Halk Partisi — Gençlik Kolları", date: "Ağustos 2024 – Günümüz", desc: "Gençlerin yerel karar alma süreçlerine katılımının artırılması, gençlik politikaları, saha çalışmaları ve kamuoyu iletişimi kapsamında aktif olarak görev alıyorum." },
+    { title: "Genel Direktör", institution: "Akdeniz Gençlik Derneği", date: "Ocak 2025 – Aralık 2025", desc: "Gençlik çalışmalarına odaklanan organizasyon içerisinde yönetim, proje koordinasyonu ve organizasyon süreçlerinde görev alıyorum." },
+    { title: "Proje Yasal Temsilcisi & İletişim Koordinatörü", institution: "ALBUS: Alanya Gençlik Rotası", date: "Kasım 2024 – Ekim 2025", desc: "Gençlik odaklı organizasyonun kurumsal yapılanması, iletişimi ve proje süreçleri içerisinde aktif sorumluluk aldım." },
+    { title: "İlçe Yönetim Kurulu Üyesi", institution: "Cumhuriyet Halk Partisi — Gençlik Kolları", date: "Ağustos 2024 – Temmuz 2026", desc: "Gençlerin yerel karar alma süreçlerine katılımının artırılması, gençlik politikaları, saha çalışmaları ve kamuoyu iletişimi kapsamında aktif olarak görev alıyorum." },
     { title: "Kurucu", institution: "ALKÜ E-Sports", date: "Ekim 2023 – Günümüz", desc: "Alanya Alaaddin Keykubat Üniversitesi bünyesinde üniversite öğrencilerini e-spor kültürü etrafında bir araya getirmek amacıyla topluluğu kurdum ve büyük e-spor organizasyonları gerçekleştirdim." },
     { title: "Gönüllü Lideri", institution: "Alanya Belediyesi Gençlik Festivali", date: "2–3 Mayıs 2025", desc: "Festival boyunca dijital altyapıyla ilgili operasyonlar ve gönüllü süreçlerinin koordinasyonunda sorumluluk aldım." },
     { title: "Yönetim Kurulu Üyesi", institution: "Social Coding Topluluğu — ALKÜ", date: "Eylül 2023 – Ekim 2023", desc: "Teknoloji ve yazılım odaklı öğrenci topluluğunun yönetim kurulunda görev aldım." }
@@ -110,6 +118,9 @@ const Experience = () => {
                 <div className="timeline-title">
                   <h3>{item.title}</h3>
                   <h4>{item.institution}</h4>
+                  {item.subInstitution && (
+                    <p className="timeline-sub-institution">{item.subInstitution}</p>
+                  )}
                 </div>
                 <div className="timeline-meta">
                   <div className="timeline-date">{item.date}</div>
