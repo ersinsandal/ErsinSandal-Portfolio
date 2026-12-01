@@ -19,12 +19,12 @@ const Media = () => {
 
   const news = [
     {
-      title: "ALANYA’NIN EN KÖKLÜ OTELİNE YERLİ TAZE KAN: ERSİN SANDAL GÖREVDE",
+      title: "Alanya’nın En Köklü Oteline Yerli Taze Kan: Ersin Sandal Görevde",
       source: "Manşet Alanya",
       link: "https://www.mansetalanya.com/alanyanin-en-koklu-oteline-yerli-taze-kan-ersin-sandal-gorevde"
     },
     {
-      title: "ALANYALI GENÇ GİRİŞİMCİYE 5 MİLYON EURO YATIRIM",
+      title: "Alanyalı Genç Girişimciye 5 Milyon Euro Yatırım",
       source: "Manşet Alanya",
       link: "https://www.mansetalanya.com/alanyali-genc-girisimciye-5-milyon-euro-yatirim"
     },
