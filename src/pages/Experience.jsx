@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
+import PrerenderTabs from '../components/PrerenderTabs';
 import PageHeader from '../components/PageHeader';
 import slifersoftLogo from '../assets/slifersoft.png';
 import './Pages.css';
@@ -175,49 +176,43 @@ const Experience = () => {
       </div>
 
       <div className="tab-content">
-        <AnimatePresence mode="wait">
-          {activeTab === 'career' && (
-            <motion.section 
-              key="career"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-              className="timeline-section"
-            >
-              <h2 className="section-title sr-only">Kariyer</h2>
-              {renderTimeline(career)}
-            </motion.section>
-          )}
+        <PrerenderTabs activeKey={activeTab}>
+          <motion.section
+            key="career"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+            className="timeline-section"
+          >
+            <h2 className="section-title sr-only">Kariyer</h2>
+            {renderTimeline(career)}
+          </motion.section>
 
-          {activeTab === 'education' && (
-            <motion.section 
-              key="education"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-              className="timeline-section"
-            >
-              <h2 className="section-title sr-only">Eğitim</h2>
-              {renderTimeline(education)}
-            </motion.section>
-          )}
+          <motion.section
+            key="education"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+            className="timeline-section"
+          >
+            <h2 className="section-title sr-only">Eğitim</h2>
+            {renderTimeline(education)}
+          </motion.section>
 
-          {activeTab === 'leadership' && (
-            <motion.section 
-              key="leadership"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-              className="timeline-section"
-            >
-              <h2 className="section-title sr-only">Liderlik & Topluluk Deneyimleri</h2>
-              {renderTimeline(leadership)}
-            </motion.section>
-          )}
-        </AnimatePresence>
+          <motion.section
+            key="leadership"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+            className="timeline-section"
+          >
+            <h2 className="section-title sr-only">Liderlik & Topluluk Deneyimleri</h2>
+            {renderTimeline(leadership)}
+          </motion.section>
+        </PrerenderTabs>
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import BackgroundParticles from './components/BackgroundParticles';
+import PageMetadata from './components/PageMetadata';
 
 // Pages
 import Home from './pages/Home';
@@ -44,11 +45,12 @@ const AnimatedRoutes = () => {
   );
 };
 
-const AppContent = () => {
+export const AppContent = () => {
   const { scrollYProgress } = useScroll();
 
   return (
     <>
+      <PageMetadata />
       <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} />
       <ScrollToTop />
       

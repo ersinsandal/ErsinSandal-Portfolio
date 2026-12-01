@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { Cpu, Radio, Users, ChevronDown, ChevronUp } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
@@ -8,9 +8,7 @@ import './Pages.css';
 
 const Projects = () => {
   const location = useLocation();
-  const [isOpen, setIsOpen] = useState(() => {
-    return typeof window !== 'undefined' && window.location.hash === '#envision-station';
-  });
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     if (location.hash === '#envision-station') {
@@ -59,58 +57,55 @@ const Projects = () => {
           </div>
         </div>
 
-        <AnimatePresence initial={false}>
-          {isOpen && (
-            <motion.div 
-              className="envision-accordion-body"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.35, ease: 'easeInOut' }}
-            >
-              <div className="envision-projects-content">
-                <div className="envision-projects-desc">
-                  <p>
-                    Bu sayfada yer alan her bağımsız girişim, yazılım ürünü, dijital kitle platformu ve sivil inisiyatif; 
-                    <strong> Envision Station</strong> çatısı altında birleşen bütünsel bir üretim modelinin somut çıktılarıdır.
-                  </p>
-                  <p>
-                    Buradaki projeler tek başına çalışan izole fikirler değildir. Envision Station; sağlam bir mühendislik omurgasını, 
-                    dijital yayıncılık ve medya dinamiklerini ve organik topluluk etkileşimini tek bir stratejik çatı altında buluşturur. 
-                    Böylece her yeni girişim, sıfırdan başlamak yerine bu ortak altyapıdan ve sinerjiden beslenerek çok daha hızlı, 
-                    güvenli ve sürdürülebilir bir şekilde hayata geçer.
-                  </p>
-                </div>
+        <motion.div
+          className="envision-accordion-body"
+          data-static-disclosure="true"
+          initial={false}
+          animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+          transition={{ duration: 0.35, ease: 'easeInOut' }}
+        >
+          <div className="envision-projects-content">
+            <div className="envision-projects-desc">
+              <p>
+                Bu sayfada yer alan her bağımsız girişim, yazılım ürünü, dijital kitle platformu ve sivil inisiyatif;
+                <strong> Envision Station</strong> çatısı altında birleşen bütünsel bir üretim modelinin somut çıktılarıdır.
+              </p>
+              <p>
+                Buradaki projeler tek başına çalışan izole fikirler değildir. Envision Station; sağlam bir mühendislik omurgasını,
+                dijital yayıncılık ve medya dinamiklerini ve organik topluluk etkileşimini tek bir stratejik çatı altında buluşturur.
+                Böylece her yeni girişim, sıfırdan başlamak yerine bu ortak altyapıdan ve sinerjiden beslenerek çok daha hızlı,
+                güvenli ve sürdürülebilir bir şekilde hayata geçer.
+              </p>
+            </div>
 
-                <div className="envision-projects-pillars">
-                  <div className="envision-pillar-card">
-                    <div className="pillar-icon"><Cpu size={20} /></div>
-                    <div className="pillar-info">
-                      <h4>Teknoloji & Yazılım Mimarisi</h4>
-                      <p>Ölçeklenebilir dijital ürünler, yazılım mühendisliği, sistem altyapısı ve yenilikçi çözümler üreten teknik omurga.</p>
-                    </div>
-                  </div>
-
-                  <div className="envision-pillar-card">
-                    <div className="pillar-icon"><Radio size={20} /></div>
-                    <div className="pillar-info">
-                      <h4>Medya & Stratejik İletişim</h4>
-                      <p>Dijital yayıncılık, teknik prodüksiyon ve kurumsal temsil dinamikleriyle doğrudan görünürlük ve kitle bağı.</p>
-                    </div>
-                  </div>
-
-                  <div className="envision-pillar-card">
-                    <div className="pillar-icon"><Users size={20} /></div>
-                    <div className="pillar-info">
-                      <h4>Topluluk & Organizasyon Yönetimi</h4>
-                      <p>Ortak paydada buluşan kitle ağları, sivil inisiyatifler ve sürdürülebilir yönetim zeminleri.</p>
-                    </div>
-                  </div>
+            <div className="envision-projects-pillars">
+              <div className="envision-pillar-card">
+                <div className="pillar-icon"><Cpu size={20} /></div>
+                <div className="pillar-info">
+                  <h4>Teknoloji & Yazılım Mimarisi</h4>
+                  <p>Ölçeklenebilir dijital ürünler, yazılım mühendisliği, sistem altyapısı ve yenilikçi çözümler üreten teknik omurga.</p>
                 </div>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+
+              <div className="envision-pillar-card">
+                <div className="pillar-icon"><Radio size={20} /></div>
+                <div className="pillar-info">
+                  <h4>Medya & Stratejik İletişim</h4>
+                  <p>Dijital yayıncılık, teknik prodüksiyon ve kurumsal temsil dinamikleriyle doğrudan görünürlük ve kitle bağı.</p>
+                </div>
+              </div>
+
+              <div className="envision-pillar-card">
+                <div className="pillar-icon"><Users size={20} /></div>
+                <div className="pillar-info">
+                  <h4>Topluluk & Organizasyon Yönetimi</h4>
+                  <p>Ortak paydada buluşan kitle ağları, sivil inisiyatifler ve sürdürülebilir yönetim zeminleri.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
       </section>
 
       <section className="projects-grid-section">

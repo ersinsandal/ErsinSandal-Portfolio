@@ -23,6 +23,7 @@ jobs:
         run: |
           npm ci || npm install
           npm run build
+          npm run check:prerender
 
       - name: 🚀 Sync files to Hostinger FTP (Python Engine)
         env:

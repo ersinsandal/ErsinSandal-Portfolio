@@ -1,14 +1,25 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  # Keep one public URL per page; internal HTML rewrites do not redirect.
+  RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html[?\s] [NC]
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^(?!spa\.html$)(.+)\.html$ /$1 [R=301,L]
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+  # Serve the complete HTML for each route before applying the SPA fallback.
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  RewriteRule . /spa.html [L]
 </IfModule>
 
-# Never cache index.html so updates load instantly
-<FilesMatch "^index\.html$">
+# Never cache page HTML so content and its JS version stay in sync.
+<FilesMatch "\.html$">
   <IfModule mod_headers.c>
     Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
     Header set Pragma "no-cache"
