@@ -44,6 +44,13 @@ const Experience = () => {
       link: "https://www.tatilbudur.com"
     },
     {
+      title: "Yayın Yönetmeni",
+      institution: "Manşet Alanya",
+      date: "Kasım 2024 – Günümüz",
+      desc: "Alanya merkezli dijital haber platformu Manşet Alanya’da Yayın Yönetmeni olarak görev yapıyorum. Dijital yayın süreçlerinin yönetimi, haber akışının koordinasyonu, dijital içerik stratejileri ve medya operasyonları görev alanlarım arasında bulunuyor.",
+      link: "https://www.mansetalanya.com"
+    },
+    {
       title: "Kurucu & CEO",
       institution: "SliferSoft",
       date: "Nisan 2025 – Günümüz",
@@ -54,16 +61,9 @@ const Experience = () => {
     {
       title: "Yazılım Geliştirme Stajyeri",
       institution: "ARGEYA",
-      date: "Haziran 2025 – Günümüz",
-      desc: "ARGEYA bünyesinde profesyonel yazılım geliştirme süreçleri, kurumsal proje yapıları ve gerçek dünya yazılım ürünleri üzerinde çalışma deneyimi kazanıyorum. Bu süreçte üzerinde çalıştığım projelerden biri İlanZeka oldu.",
+      date: "Haziran 2025 – Eylül 2025",
+      desc: "ARGEYA bünyesinde profesyonel yazılım geliştirme süreçleri, kurumsal proje yapıları ve gerçek dünya yazılım ürünleri üzerinde çalışma deneyimi kazandım. Bu süreçte üzerinde çalıştığım projelerden biri İlanZeka oldu.",
       link: "https://www.argeya.com"
-    },
-    {
-      title: "Yayın Yönetmeni",
-      institution: "Manşet Alanya",
-      date: "Kasım 2024 – Günümüz",
-      desc: "Alanya merkezli dijital haber platformu Manşet Alanya’da Yayın Yönetmeni olarak görev yapıyorum. Dijital yayın süreçlerinin yönetimi, haber akışının koordinasyonu, dijital içerik stratejileri ve medya operasyonları görev alanlarım arasında bulunuyor.",
-      link: "https://www.mansetalanya.com"
     },
     {
       title: "Digital & Social Media Marketing Manager",
