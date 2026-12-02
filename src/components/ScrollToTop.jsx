@@ -4,6 +4,8 @@ import { useLocation } from 'react-router-dom';
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
 
+  const scrollKey = /^\/(deneyim|medya)(\/|$)/.test(pathname) ? pathname.split('/')[1] : pathname;
+
   useEffect(() => {
     if (hash) {
       const timer = setTimeout(() => {
@@ -23,7 +25,7 @@ const ScrollToTop = () => {
         behavior: 'instant'
       });
     }
-  }, [pathname, hash]);
+  }, [scrollKey, hash]);
 
   return null;
 };

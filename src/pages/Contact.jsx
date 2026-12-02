@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from '../components/ContentMotion';
 import PageHeader from '../components/PageHeader';
 import './Pages.css';
 

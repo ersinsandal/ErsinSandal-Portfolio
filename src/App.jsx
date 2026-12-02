@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion, useScroll } from 'framer-motion';
+import { AnimatePresence, useScroll } from 'framer-motion';
+import { motion } from './components/ContentMotion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
@@ -15,6 +16,7 @@ import ProjectDetail from './pages/ProjectDetail';
 import Expertise from './pages/Expertise';
 import Media from './pages/Media';
 import Contact from './pages/Contact';
+import NotFound from './pages/NotFound';
 
 const PageTransition = ({ children }) => (
   <motion.div
@@ -29,17 +31,23 @@ const PageTransition = ({ children }) => (
 
 const AnimatedRoutes = () => {
   const location = useLocation();
+  const transitionKey = /^\/(deneyim|medya)(\/|$)/.test(location.pathname) ? location.pathname.split('/')[1] : location.pathname;
   return (
     <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
+      <Routes location={location} key={transitionKey}>
         <Route path="/" element={<PageTransition><Home /></PageTransition>} />
         <Route path="/hakkimda" element={<PageTransition><About /></PageTransition>} />
         <Route path="/deneyim" element={<PageTransition><Experience /></PageTransition>} />
+        <Route path="/deneyim/egitim" element={<PageTransition><Experience /></PageTransition>} />
+        <Route path="/deneyim/liderlik" element={<PageTransition><Experience /></PageTransition>} />
         <Route path="/projeler" element={<PageTransition><Projects /></PageTransition>} />
         <Route path="/projeler/:id" element={<PageTransition><ProjectDetail /></PageTransition>} />
         <Route path="/uzmanlik" element={<PageTransition><Expertise /></PageTransition>} />
         <Route path="/medya" element={<PageTransition><Media /></PageTransition>} />
+        <Route path="/medya/basarilar" element={<PageTransition><Media /></PageTransition>} />
+        <Route path="/medya/sertifikalar" element={<PageTransition><Media /></PageTransition>} />
         <Route path="/iletisim" element={<PageTransition><Contact /></PageTransition>} />
+        <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
       </Routes>
     </AnimatePresence>
   );

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from '../components/ContentMotion';
 import { Link } from 'react-router-dom';
 import esportre from '../assets/esportre.jpg';
 import './Home.css';
@@ -24,6 +24,7 @@ const Home = () => {
           
           <motion.div
             className="slogan-wrapper"
+            data-nosnippet="true"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.4 }}

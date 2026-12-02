@@ -1,25 +1,29 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  RewriteCond %{HTTP_HOST} ^www\.ersinsandal\.com$ [NC]
+  RewriteRule ^ https://ersinsandal.com%{REQUEST_URI} [R=301,L,NE]
   # Keep one public URL per page; internal HTML rewrites do not redirect.
   RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
   RewriteRule ^index\.html$ / [R=301,L]
   RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html[?\s] [NC]
   RewriteCond %{REQUEST_FILENAME} -f
-  RewriteRule ^(?!spa\.html$)(.+)\.html$ /$1 [R=301,L]
+  RewriteRule ^(?!404\.html$|spa\.html$)(.+)\.html$ /$1 [R=301,L]
+  RewriteRule ^projeler/lucklick/?$ /projeler/luckylick [R=301,L]
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^(.+)/$ /$1 [R=301,L]
-  # Serve the complete HTML for each route before applying the SPA fallback.
+  # Serve complete HTML for known routes; unknown URLs keep a real 404 status.
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^(.+?)/?$ $1.html [L]
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /spa.html [L]
+  RewriteRule . - [R=404,L]
 </IfModule>
+ErrorDocument 404 /404.html
 
 # Never cache page HTML so content and its JS version stay in sync.
-<FilesMatch "\.html$">
+<FilesMatch "(\.html$|^build-info\.json$|^sitemap\.xml$|^robots\.txt$)">
   <IfModule mod_headers.c>
     Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
     Header set Pragma "no-cache"

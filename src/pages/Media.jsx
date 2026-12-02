@@ -1,11 +1,12 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { Link, useLocation } from 'react-router-dom';
+import { motion } from '../components/ContentMotion';
 import PrerenderTabs from '../components/PrerenderTabs';
 import PageHeader from '../components/PageHeader';
 import './Pages.css';
 
 const Media = () => {
-  const [activeTab, setActiveTab] = useState('news');
+  const { pathname } = useLocation();
+  const activeTab = {"/medya": "news", "/medya/basarilar": "achievements", "/medya/sertifikalar": "certificates"}[pathname.replace(/\/+$/, '')] || 'news';
 
   const achievements = [
     { title: "36.000+ Kişilik Dijital Topluluk", desc: "Geliştirilen dijital projelerden birinin 36.000’in üzerinde aktif kullanıcı/topluluk ölçeğine ulaştırılması." },
@@ -90,24 +91,24 @@ const Media = () => {
       />
 
       <div className="experience-tabs">
-        <button 
+        <Link
           className={`tab-btn ${activeTab === 'news' ? 'active' : ''}`}
-          onClick={() => setActiveTab('news')}
+          to="/medya" aria-current={activeTab === 'news' ? 'page' : undefined}
         >
           Medyada Ersin Sandal
-        </button>
-        <button 
+        </Link>
+        <Link
           className={`tab-btn ${activeTab === 'achievements' ? 'active' : ''}`}
-          onClick={() => setActiveTab('achievements')}
+          to="/medya/basarilar" aria-current={activeTab === 'achievements' ? 'page' : undefined}
         >
           Öne Çıkan Başarılar
-        </button>
-        <button 
+        </Link>
+        <Link
           className={`tab-btn ${activeTab === 'certificates' ? 'active' : ''}`}
-          onClick={() => setActiveTab('certificates')}
+          to="/medya/sertifikalar" aria-current={activeTab === 'certificates' ? 'page' : undefined}
         >
           Lisans & Sertifikalar
-        </button>
+        </Link>
       </div>
 
       <div className="tab-content">

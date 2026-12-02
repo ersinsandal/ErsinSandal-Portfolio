@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from '../components/ContentMotion';
 import { Link, useLocation } from 'react-router-dom';
 import { Cpu, Radio, Users, ChevronDown, ChevronUp } from 'lucide-react';
 import PageHeader from '../components/PageHeader';

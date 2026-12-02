@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from '../components/ContentMotion';
 import PageHeader from '../components/PageHeader';
 import './Pages.css';
 import './Expertise.css'; // Add a specific CSS for this page

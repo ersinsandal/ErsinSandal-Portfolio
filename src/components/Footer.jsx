@@ -9,7 +9,7 @@ const Footer = () => {
         <div className="footer-top">
           <div className="footer-brand">
             <h2 className="premium-heading">ES.</h2>
-            <p className="footer-slogan">"Beyond the Time, Upon the Throne."</p>
+            <div data-nosnippet="true"><p className="footer-slogan">"Beyond the Time, Upon the Throne."</p></div>
           </div>
           <div className="footer-links-grid">
             <div className="link-group">

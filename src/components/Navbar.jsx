@@ -43,7 +43,7 @@ const Navbar = () => {
             <Link
               key={link.path}
               to={link.path}
-              className={`nav-link ${location.pathname === link.path ? 'active' : ''}`}
+              className={`nav-link ${(location.pathname === link.path || (link.path !== '/' && location.pathname.startsWith(link.path + '/'))) ? 'active' : ''}`}
             >
               {link.name}
             </Link>
@@ -62,7 +62,7 @@ const Navbar = () => {
             <Link
               key={link.path}
               to={link.path}
-              className={`mobile-nav-link ${location.pathname === link.path ? 'active' : ''}`}
+              className={`mobile-nav-link ${(location.pathname === link.path || (link.path !== '/' && location.pathname.startsWith(link.path + '/'))) ? 'active' : ''}`}
               onClick={() => setMobileMenuOpen(false)}
             >
               {link.name}

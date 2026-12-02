@@ -1,5 +1,6 @@
+import NotFound from './NotFound';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion } from '../components/ContentMotion';
 import { projectsData } from '../data/projectsData';
 import './ProjectDetail.css';
 
@@ -7,15 +8,7 @@ const ProjectDetail = () => {
   const { id } = useParams();
   const project = projectsData.find(p => p.id === id || (id === 'lucklick' && p.id === 'luckylick'));
 
-  if (!project) {
-    return (
-      <div className="container page-spacing not-found-container">
-        <h2>Proje Bulunamadı</h2>
-        <p>Aradığınız proje mevcut değil veya kaldırılmış olabilir.</p>
-        <Link to="/projeler" className="btn-primary">Projeler'e Dön</Link>
-      </div>
-    );
-  }
+  if (!project) return <NotFound />;
 
   return (
     <div className="project-detail-wrapper">

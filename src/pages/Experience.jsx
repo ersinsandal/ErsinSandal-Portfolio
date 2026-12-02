@@ -1,12 +1,13 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { Link, useLocation } from 'react-router-dom';
+import { motion } from '../components/ContentMotion';
 import PrerenderTabs from '../components/PrerenderTabs';
 import PageHeader from '../components/PageHeader';
 import slifersoftLogo from '../assets/slifersoft.png';
 import './Pages.css';
 
 const Experience = () => {
-  const [activeTab, setActiveTab] = useState('career');
+  const { pathname } = useLocation();
+  const activeTab = {"/deneyim": "career", "/deneyim/egitim": "education", "/deneyim/liderlik": "leadership"}[pathname.replace(/\/+$/, '')] || 'career';
 
   const education = [
     {
@@ -155,24 +156,24 @@ const Experience = () => {
       />
 
       <div className="experience-tabs">
-        <button 
+        <Link
           className={`tab-btn ${activeTab === 'career' ? 'active' : ''}`}
-          onClick={() => setActiveTab('career')}
+          to="/deneyim" aria-current={activeTab === 'career' ? 'page' : undefined}
         >
           Kariyer
-        </button>
-        <button 
+        </Link>
+        <Link
           className={`tab-btn ${activeTab === 'education' ? 'active' : ''}`}
-          onClick={() => setActiveTab('education')}
+          to="/deneyim/egitim" aria-current={activeTab === 'education' ? 'page' : undefined}
         >
           Eğitim
-        </button>
-        <button 
+        </Link>
+        <Link
           className={`tab-btn ${activeTab === 'leadership' ? 'active' : ''}`}
-          onClick={() => setActiveTab('leadership')}
+          to="/deneyim/liderlik" aria-current={activeTab === 'leadership' ? 'page' : undefined}
         >
           Liderlik & Topluluk
-        </button>
+        </Link>
       </div>
 
       <div className="tab-content">

@@ -1,6 +1,7 @@
 import ftplib
 import os
 import sys
+from uuid import uuid4
 
 server = os.environ.get('FTP_SERVER', 'ftp.ersinsandal.com')
 user = os.environ.get('FTP_USERNAME')
@@ -37,9 +38,20 @@ def upload_dir(local_dir):
             upload_dir(local_path)
             ftp.cwd('..')
         else:
+            # Keep the live file intact until the complete replacement is ready.
+            # Rename in the same directory; never delete the destination to retry.
+            temporary_name = f'.upload-{uuid4().hex}-{item}'
             with open(local_path, 'rb') as f:
-                ftp.storbinary(f'STOR {item}', f)
-                print(f"Uploaded: {item} ({os.path.getsize(local_path)} bytes)")
+                ftp.storbinary(f'STOR {temporary_name}', f)
+            try:
+                ftp.rename(temporary_name, item)
+            except ftplib.all_errors as exc:
+                raise RuntimeError(
+                    f'Could not confirm atomic publication of {item}. '
+                    f'Temporary upload may remain as {temporary_name}; '
+                    'no destination file was deleted.'
+                ) from exc
+            print(f"Uploaded: {item} ({os.path.getsize(local_path)} bytes)")
 
 upload_dir('dist')
 ftp.quit()
