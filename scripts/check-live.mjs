@@ -32,10 +32,8 @@ for (let start = 0; start < pages.length; start += 4) {
   }));
 }
 for (const path of ['/', '/projeler/cepheland', '/medya/sertifikalar']) {
-  const regular = await request(path);
-  const bot = await request(path, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' } });
-  assert.equal(bot.response.status, 200, `${path}: bot user-agent blocked`);
-  assert.equal(bot.html, regular.html, `${path}: different bot content`);
+  // A GitHub runner cannot impersonate verified Googlebot: hosts may validate
+  // crawler IPs. Real crawler access must be checked through Search Console.
   const { response } = await request(`https://www.ersinsandal.com${path}`);
   assert.equal(response.status, 301, `${path}: www not redirected`);
   assert.equal(response.headers.get('location'), `${siteUrl}${path}`);
@@ -54,4 +52,4 @@ assert(robots.html.includes(`Sitemap: ${siteUrl}/sitemap.xml`));
 const sitemap = await request('/sitemap.xml');
 assert.equal(sitemap.response.status, 200);
 assert.equal((sitemap.html.match(/<loc>/g) || []).length, pages.length);
-console.log(`Verified live commit ${revision}: ${pages.length} pages, readable HTML, bot parity, redirects, 404, robots and sitemap.`);
+console.log(`Verified live commit ${revision}: ${pages.length} pages, readable HTML, metadata, redirects, 404, robots and sitemap. Real Googlebot access is not tested by this deployment check.`);
